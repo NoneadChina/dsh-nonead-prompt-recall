@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 本文件记录所有值得注意的改动，格式参考 Keep a Changelog，版本号遵循语义化版本。
 
+## [0.8.13] - 2026-11-30
+
+### Changed / 变更
+
+- **Version moved to 0.8.13 ahead of the first npm release**: nothing changed in runtime code, contracts or documentation since 0.8.12 — the claimed-version matrix still covers 15 DSH versions × 24 contracts = 360 cells with **333 present and zero required failures**, and `docs/COMPAT.md` describes exactly that. The bump reissues the same tree under a new version so the artifact published to npm matches this tag.
+- **首次 npm 发布前把版本推进到 0.8.13**：相对 0.8.12 没有运行代码、契约或文档上的改动——声称版本矩阵仍覆盖 15 个 DSH 版本 × 24 条契约 = 360 格，**333 格命中、0 条 required 失败**，`docs/COMPAT.md` 描述一致。此次只是把同一份代码换版本号重新发布，使 npm 上的产物与本 tag 对应。
+
 ## [0.8.12] - 2026-11-30
 
 ### Changed / 变更

@@ -4,7 +4,7 @@ Run from the repository root on Windows (Node 24) unless noted.
 
 在仓库根目录执行（Windows、Node 24）。
 
-Target version / 目标版本：**v0.8.12**。
+Target version / 目标版本：**v0.8.13**。
 
 ## 1. Pre-flight / 预检
 
@@ -72,9 +72,9 @@ backup paths, and the 17-step prompt-optimization pass).
 
 ## 5. Publish / 发布
 
-The package is public: [dsh-nonead-prompt-recall](https://www.npmjs.com/package/dsh-nonead-prompt-recall). `0.8.11` is the latest published release; `0.8.12` (DSH 0.2.3-alpha.3 re-verification, no runtime change) is the target of this checklist. `0.8.0` shipped prompt optimization, `0.8.2` fixed the slot-conflict boot, `0.8.5` the settings page stuck on "Loading…", `0.8.7` moved the settings endpoint to the `/api` fetch route, `0.8.9` moved stylesheets into the module `meta()`, and `0.8.10` fixed the endpoint mount on 0.2.3-alpha.2. `0.6.3` added the metadata fix and `0.6.2` was the first version.
+The package is public: [dsh-nonead-prompt-recall](https://www.npmjs.com/package/dsh-nonead-prompt-recall). `0.8.11` is the latest published release; `0.8.13` (DSH 0.2.3-alpha.3 re-verification, no runtime change since 0.8.12) is the target of this checklist. `0.8.0` shipped prompt optimization, `0.8.2` fixed the slot-conflict boot, `0.8.5` the settings page stuck on "Loading…", `0.8.7` moved the settings endpoint to the `/api` fetch route, `0.8.9` moved stylesheets into the module `meta()`, and `0.8.10` fixed the endpoint mount on 0.2.3-alpha.2. `0.6.3` added the metadata fix and `0.6.2` was the first version.
 
-包已公开发布：`0.8.11` 是最新已发布版本，本清单的目标是 `0.8.12`（按 DSH 0.2.3-alpha.3 重新核对，无运行时改动）。0.8.0 发布提示词优化，0.8.2 修插槽冲突导致的启动失败，0.8.5 修设置页卡在「读取中…」，0.8.7 设置页改走 `/api` fetch 路由，0.8.9 样式改由模块 `meta()` 提供，0.8.10 修 0.2.3-alpha.2 上的端点挂载。`0.6.3` 修了元数据，`0.6.2` 是首个版本。
+包已公开发布：`0.8.11` 是最新已发布版本，本清单的目标是 `0.8.13`（按 DSH 0.2.3-alpha.3 重新核对，相对 0.8.12 无运行时改动）。0.8.0 发布提示词优化，0.8.2 修插槽冲突导致的启动失败，0.8.5 修设置页卡在「读取中…」，0.8.7 设置页改走 `/api` fetch 路由，0.8.9 样式改由模块 `meta()` 提供，0.8.10 修 0.2.3-alpha.2 上的端点挂载。`0.6.3` 修了元数据，`0.6.2` 是首个版本。
 
 Prerequisite: `npm login`. This account asks for proof-of-presence on every publish (OTP prompt or the browser URL npm prints), so publishing from a terminal the maintainer controls is the reliable path.
 
