@@ -4,11 +4,11 @@
 
 [![npm version](https://img.shields.io/npm/v/dsh-nonead-prompt-recall.svg?logo=npm&logoColor=white&label=npm&cacheSeconds=300)](https://www.npmjs.com/package/dsh-nonead-prompt-recall) [![npm downloads](https://img.shields.io/npm/dm/dsh-nonead-prompt-recall.svg?logo=npm&logoColor=white&label=downloads&cacheSeconds=300)](https://www.npmjs.com/package/dsh-nonead-prompt-recall) [![CI](https://img.shields.io/github/actions/workflow/status/NoneadChina/dsh-nonead-prompt-recall/ci.yml?branch=main&label=CI&logo=github)](https://github.com/NoneadChina/dsh-nonead-prompt-recall/actions) [![tag](https://img.shields.io/github/v/tag/NoneadChina/dsh-nonead-prompt-recall?label=tag&logo=git&logoColor=white)](https://github.com/NoneadChina/dsh-nonead-prompt-recall/tags) [![stars](https://img.shields.io/github/stars/NoneadChina/dsh-nonead-prompt-recall?logo=github)](https://github.com/NoneadChina/dsh-nonead-prompt-recall/stargazers) [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-[![node](https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white)](https://nodejs.org) [![dsh](https://img.shields.io/badge/dsh-%3E%3D0.2.1--rc.1-4B6BFB)](./docs/RELEASE.md) [![tests](https://img.shields.io/badge/tests-130%20passing-brightgreen)](./test) [![languages](https://img.shields.io/badge/languages-8-8A2BE2)](./locale) [![platform](https://img.shields.io/badge/platform-DSH%20web-2F6FEB)](./package.json)
+[![node](https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white)](https://nodejs.org) [![dsh](https://img.shields.io/badge/dsh-%3E%3D0.2.1--rc.1-4B6BFB)](./docs/RELEASE.md) [![tests](https://img.shields.io/badge/tests-136%20passing-brightgreen)](./test) [![languages](https://img.shields.io/badge/languages-8-8A2BE2)](./locale) [![platform](https://img.shields.io/badge/platform-DSH%20web-2F6FEB)](./package.json)
 
 Two composer features for DeepSeek Harness: shell-style **prompt history recall** and one-click **prompt optimization**.
 
-Current version: **0.8.9**.
+Current version: **0.8.12**.
 
 **History recall**
 
@@ -289,7 +289,7 @@ node scripts/build-client.mjs --check   # fail when lib/client.js is stale
 
 ## Compatibility
 
-- Host: DSH 0.2.3-alpha.2 (Nonead DSH Desktop), contracts re-read on that source; older 0.2.x keeps working through the fallbacks below. Every version `engines.dsh` claims is checked mechanically — `npm run compat` runs 24 contract assertions against each of the 14 claimed releases and reports **310 present cells with zero required failures**; see [docs/COMPAT.md](docs/COMPAT.md) for the table and how to maintain it;
+- Host: DSH 0.2.3-alpha.3 (Nonead DSH Desktop), contracts re-read on that source; older 0.2.x keeps working through the fallbacks below. Every version `engines.dsh` claims is checked mechanically — `npm run compat` runs 24 contract assertions against each of the 15 claimed releases and reports **333 present cells with zero required failures**; see [docs/COMPAT.md](docs/COMPAT.md) for the table and how to maintain it;
 - Host contracts relied upon: `[data-composer-input]`, `conversation.input.shell(id).setDraft()`, the `cwd` / `retainedBy` fields of the `sessions.list` snapshot, `session/event`'s `user/message`, the `conversation.input.right` **list** slot (registered through `ctx.slots.inject` + `ctx.slots.register`), `ctx.get('llm').stream(...)` with its terminal `finish` chunk, `Session.requestContext()` for the last logged route, and `settings.get` / `settings.set` over the plugin's RPC channel.
 - `retainedBy.mainView` is a **runtime label, not a published contract**: no claimed release declares the key (the type is `Partial<Record<SessionReferenceSource, number>>`), while the shipped bundle does write it. The filter takes a finite positive value as retained, honours an explicit `0` as "not the main view", and otherwise falls back to "any retained source is non-zero", so a host that renames the label still gets recall.
 - Stylesheets ride the client module's `meta()` factory (DSH 0.2.2+) so the renderer installs them under `data-plugin` / `data-path`; the factories still inject a `<style>` themselves on hosts that ignore `meta`, and both skip when they find a `style[data-plugin="dsh-nonead-prompt-recall"]` node so 0.2.2+ never gets a duplicate.

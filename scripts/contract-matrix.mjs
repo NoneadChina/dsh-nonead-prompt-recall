@@ -20,7 +20,7 @@
  * Usage:
  *   node scripts/contract-matrix.mjs                 # representative version per line
  *   node scripts/contract-matrix.mjs --all           # every published 0.2.x version
- *   node scripts/contract-matrix.mjs --versions 0.2.3-alpha.2
+ *   node scripts/contract-matrix.mjs --versions 0.2.3-alpha.3
  *   node scripts/contract-matrix.mjs --offline       # cache only, never fetch
  *   node scripts/contract-matrix.mjs --json          # machine-readable output
  *
@@ -58,9 +58,10 @@ const ALL_VERSIONS = [
   '0.2.2-rc.5',
   '0.2.3-alpha.1',
   '0.2.3-alpha.2',
+  '0.2.3-alpha.3',
 ];
 
-const DEFAULT_VERSIONS = ['0.2.1-rc.1', '0.2.2-alpha.3', '0.2.2-rc.5', '0.2.3-alpha.2'];
+const DEFAULT_VERSIONS = ['0.2.1-rc.1', '0.2.2-alpha.3', '0.2.2-rc.5', '0.2.3-alpha.3'];
 
 /**
  * Registry packages that carry each contract. Names are the publisher's; when a

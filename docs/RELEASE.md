@@ -4,7 +4,7 @@ Run from the repository root on Windows (Node 24) unless noted.
 
 在仓库根目录执行（Windows、Node 24）。
 
-Target version / 目标版本：**v0.8.7**。
+Target version / 目标版本：**v0.8.12**。
 
 ## 1. Pre-flight / 预检
 
@@ -15,11 +15,11 @@ npm run compat                     # 24 contracts × every version engines.dsh c
 ```
 
 Expected: tests all pass, `lib/client.js is up to date`, and the matrix prints
-`0 required failure(s)` for all 14 claimed versions (details: [COMPAT.md](COMPAT.md)).
+`0 required failure(s)` for all 15 claimed versions (details: [COMPAT.md](COMPAT.md)).
 Run `npm run compat` **before** bumping `engines.dsh`: it is what proves the
 claim, and it is also where a new release shows up as a new column.
 
-预期：测试全过、`lib/client.js is up to date`，矩阵在 14 个声称版本上打印
+预期：测试全过、`lib/client.js is up to date`，矩阵在 15 个声称版本上打印
 `0 required failure(s)`（详见 [COMPAT.md](COMPAT.md)）。`engines.dsh` 改动之前先跑
 `npm run compat`——它是"声称"的取证手段，新版本也会在这里变成新的一列。
 
@@ -29,14 +29,14 @@ claim, and it is also where a new release shows up as a new column.
 npm pack --dry-run --cache .tmp\npm-cache
 ```
 
-Expected: **33 files / ~380 KB** unpacked from a clean tree (~148 KB tarball). The tarball must contain exactly these areas — no `src/`, `test/`, `scripts/`,
+Expected: **34 files / ~474 KB** unpacked from a clean tree (~182 KB tarball). The tarball must contain exactly these areas — no `src/`, `test/`, `scripts/`,
 `.github/`, `.tmp/` or project-memory files:
 
 - `lib/` (host + generated client bundle)
 - `assets/icons/` (the four SVG icon sources linked from the design doc)
 - `locale/` (`zh.json`, `en.json`, `ja.json`, `es.json`, `fr.json`, `de.json`, `ru.json`, `pt.json`)
 - `cordis.patch.yml`
-- `README.md`, `README.zh.md`, `CHANGELOG.md`, `LICENSE`, `docs/E2E.md`, `docs/RELEASE.md`
+- `README.md`, `README.zh.md`, `CHANGELOG.md`, `LICENSE`, `docs/E2E.md`, `docs/RELEASE.md`, `docs/COMPAT.md`
 
 ## 3. Extracted-package smoke / 解包冒烟
 
@@ -72,9 +72,9 @@ backup paths, and the 17-step prompt-optimization pass).
 
 ## 5. Publish / 发布
 
-The package is public: [dsh-nonead-prompt-recall](https://www.npmjs.com/package/dsh-nonead-prompt-recall). `0.8.4` is the latest published release — it shipped 0.8.0 / 0.8.2 / 0.8.3 together (prompt optimization, the slot-conflict boot fix, the settings-page layout and the RPC failure envelope). `0.8.5` (settings page stuck on "Loading…", nav order), `0.8.6` (startup-stall → safe-mode hotfix) and `0.8.7` (settings-page 404 on current DSH, now served over the `/api` fetch route) are prepared and still have to be published. `0.6.3` added the metadata fix and `0.6.2` was the first version.
+The package is public: [dsh-nonead-prompt-recall](https://www.npmjs.com/package/dsh-nonead-prompt-recall). `0.8.11` is the latest published release; `0.8.12` (DSH 0.2.3-alpha.3 re-verification, no runtime change) is the target of this checklist. `0.8.0` shipped prompt optimization, `0.8.2` fixed the slot-conflict boot, `0.8.5` the settings page stuck on "Loading…", `0.8.7` moved the settings endpoint to the `/api` fetch route, `0.8.9` moved stylesheets into the module `meta()`, and `0.8.10` fixed the endpoint mount on 0.2.3-alpha.2. `0.6.3` added the metadata fix and `0.6.2` was the first version.
 
-包已公开发布：`0.8.4` 是最新已发布版本——0.8.0 / 0.8.2 / 0.8.3 一并随 0.8.4 发布（提示词优化、插槽冲突导致的启动修复、设置页布局、RPC 失败封套）。`0.8.5`（设置页卡在「读取中…」、导航顺序）、`0.8.6`（启动卡死→安全模式的热修）与 `0.8.7`（当前 DSH 上设置页 404，改用 `/api` fetch 路由）已就绪、待发布。`0.6.3` 修了元数据，`0.6.2` 是首个版本。
+包已公开发布：`0.8.11` 是最新已发布版本，本清单的目标是 `0.8.12`（按 DSH 0.2.3-alpha.3 重新核对，无运行时改动）。0.8.0 发布提示词优化，0.8.2 修插槽冲突导致的启动失败，0.8.5 修设置页卡在「读取中…」，0.8.7 设置页改走 `/api` fetch 路由，0.8.9 样式改由模块 `meta()` 提供，0.8.10 修 0.2.3-alpha.2 上的端点挂载。`0.6.3` 修了元数据，`0.6.2` 是首个版本。
 
 Prerequisite: `npm login`. This account asks for proof-of-presence on every publish (OTP prompt or the browser URL npm prints), so publishing from a terminal the maintainer controls is the reliable path.
 

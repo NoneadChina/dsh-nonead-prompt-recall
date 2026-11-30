@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 本文件记录所有值得注意的改动，格式参考 Keep a Changelog，版本号遵循语义化版本。
 
+## [0.8.12] - 2026-11-30
+
+### Changed / 变更
+
+- **Re-verified against DSH 0.2.3-alpha.3**: the host moved to 0.2.3-alpha.3 and every contract this plugin relies on was re-read there. The delta from alpha.2 is additive — client modules gained package-local chunk `deps` and optional script/style isolation, the session list now hides subagent/side rows, `openView` takes a `ConversationFocus`, and the slots package moved its exports to the `/client` subpath. None of it removes or renames a call the plugin makes, so no runtime code changed. `0.2.3-alpha.3` joined the claimed version list (15 versions × 24 contracts = 360 cells, **333 present, zero required failures**; the 27 non-present cells are still the two documented optional contracts), and `docs/COMPAT.md` plus the README compatibility notes were refreshed.
+- **已按 DSH 0.2.3-alpha.3 重新核对**：宿主升到 0.2.3-alpha.3，插件依赖的每条契约都在该版本上重读。相对 alpha.2 全部是增量变动——客户端模块新增包内 chunk `deps` 与可选脚本/样式隔离，会话列表开始隐藏子代理/side 行，`openView` 改收 `ConversationFocus`，slots 包导出迁到 `/client` 子路径；没有任何一项删除或改名插件调用的接口，故运行代码未改。`0.2.3-alpha.3` 已加入声称版本列表（15 版本 × 24 契约 = 360 格，**333 格命中、0 条 required 失败**，27 格缺失仍是两条已文档化的 optional 契约），`docs/COMPAT.md` 与 README 兼容性段落同步刷新。
+
 ## [0.8.11] - 2026-11-26
 
 ### Added / 新增
