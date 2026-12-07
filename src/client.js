@@ -93,7 +93,7 @@ export function apply(ctx) {
    *
    * `retainedBy.mainView` is the host's own label for "the UI is showing this
    * one", and it is the only source that means exactly that. It is a runtime
-   * label rather than a published contract: the 0.2.3-alpha.3 client sources
+   * label rather than a published contract: the 0.2.3-alpha.4 client sources
    * declare the type as `Partial<Record<SessionReferenceSource, number>>` and
    * never name the key, while the shipped bundle still writes it. So when the
    * key is absent we accept any retained source instead of dropping every

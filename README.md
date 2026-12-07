@@ -8,7 +8,7 @@
 
 Two composer features for DeepSeek Harness: shell-style **prompt history recall** and one-click **prompt optimization**.
 
-Current version: **0.8.13**.
+Current version: **0.8.14**.
 
 **History recall**
 
@@ -289,7 +289,7 @@ node scripts/build-client.mjs --check   # fail when lib/client.js is stale
 
 ## Compatibility
 
-- Host: DSH 0.2.3-alpha.3 (Nonead DSH Desktop), contracts re-read on that source; older 0.2.x keeps working through the fallbacks below. Every version `engines.dsh` claims is checked mechanically — `npm run compat` runs 24 contract assertions against each of the 15 claimed releases and reports **333 present cells with zero required failures**; see [docs/COMPAT.md](docs/COMPAT.md) for the table and how to maintain it;
+- Host: DSH 0.2.3-alpha.4 (Nonead DSH Desktop), contracts re-read on that source; older 0.2.x keeps working through the fallbacks below. Every version `engines.dsh` claims is checked mechanically — `npm run compat` runs 24 contract assertions against each of the 16 claimed releases and reports **356 present cells with zero required failures**; see [docs/COMPAT.md](docs/COMPAT.md) for the table and how to maintain it;
 - Host contracts relied upon: `[data-composer-input]`, `conversation.input.shell(id).setDraft()`, the `cwd` / `retainedBy` fields of the `sessions.list` snapshot, `session/event`'s `user/message`, the `conversation.input.right` **list** slot (registered through `ctx.slots.inject` + `ctx.slots.register`), `ctx.get('llm').stream(...)` with its terminal `finish` chunk, `Session.requestContext()` for the last logged route, and `settings.get` / `settings.set` over the plugin's RPC channel.
 - `retainedBy.mainView` is a **runtime label, not a published contract**: no claimed release declares the key (the type is `Partial<Record<SessionReferenceSource, number>>`), while the shipped bundle does write it. The filter takes a finite positive value as retained, honours an explicit `0` as "not the main view", and otherwise falls back to "any retained source is non-zero", so a host that renames the label still gets recall.
 - Stylesheets ride the client module's `meta()` factory (DSH 0.2.2+) so the renderer installs them under `data-plugin` / `data-path`; the factories still inject a `<style>` themselves on hosts that ignore `meta`, and both skip when they find a `style[data-plugin="dsh-nonead-prompt-recall"]` node so 0.2.2+ never gets a duplicate.

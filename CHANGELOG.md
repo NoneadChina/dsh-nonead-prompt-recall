@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 本文件记录所有值得注意的改动，格式参考 Keep a Changelog，版本号遵循语义化版本。
 
+## [0.8.14] - 2026-12-07
+
+### Changed / 变更
+
+- **Re-verified against DSH 0.2.3-alpha.4**: the host moved to alpha.4 and every contract this plugin relies on was re-read on the publisher's own packages. The delta from alpha.3 is additive or internal — client modules and the module manifest accept an optional `provides` factory map while `__ModuleLoader__.load` keeps its `{ id, chunk, deps, factory, meta }` shape; the session package drops unused model-catalog/workspace-path exports and types `readAttachment` as `Uint8Array<ArrayBuffer>`; conversation adds an optional `inheritedHistoryFolded` field plus `setInheritedHistoryFolded()`; the renderer stabilises slot error callbacks; commands, connection and locale only touch internals. No call the plugin makes was removed or renamed, so no runtime code changed. `0.2.3-alpha.4` joined the claimed version list (16 versions × 24 contracts = 384 cells, **356 present, zero required failures**; the 28 non-present cells are still the two documented optional contracts), and `docs/COMPAT.md`, `docs/RELEASE.md` and both READMEs were refreshed.
+- **已按 DSH 0.2.3-alpha.4 重新核对**：宿主升到 alpha.4，插件依赖的每条契约都在发布者自己的包上重读。相对 alpha.3 全部是增量或内部改动——客户端模块与模块 manifest 新增可选的 `provides` 工厂表，`__ModuleLoader__.load` 仍收 `{ id, chunk, deps, factory, meta }`；sessions 包删掉未用的模型目录/工作区路径导出，`readAttachment` 返回类型改为 `Uint8Array<ArrayBuffer>`；conversation 新增可选 `inheritedHistoryFolded` 字段与 `setInheritedHistoryFolded()`；renderer 稳定了插槽错误回调；commands、connection、locale 只动内部实现。没有任何一项删除或改名插件调用的接口，故运行代码未改。`0.2.3-alpha.4` 已加入声称版本列表（16 版本 × 24 契约 = 384 格，**356 格命中、0 条 required 失败**，28 格缺失仍是两条已文档化的 optional 契约），`docs/COMPAT.md`、`docs/RELEASE.md` 与两份 README 同步刷新。
+
 ## [0.8.13] - 2026-11-30
 
 ### Changed / 变更

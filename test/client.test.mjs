@@ -328,7 +328,7 @@ test('a session whose retainedBy lacks mainView still counts as retained', async
   const el = new FakeElement();
   const calls = [];
   const shell = makeShell(el, calls);
-  // 0.2.3-alpha.3 types retainedBy as Partial<Record<SessionReferenceSource,
+  // 0.2.3-alpha.4 types retainedBy as Partial<Record<SessionReferenceSource,
   // number>> and never names mainView, so a host that labels the source
   // differently must not lose recall for every session.
   const { ctx } = makeCtx({
