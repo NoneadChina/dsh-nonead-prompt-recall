@@ -34,7 +34,7 @@ async function cssConstant(file, name) {
   const source = await readFile(join(ROOT, file), 'utf8');
   const match = source.match(new RegExp('const ' + name + ' = `([\\s\\S]*?)`;', 'u'));
   assert.ok(match !== null, `${name} is still a template literal in ${file}`);
-  return match[1];
+  return match[1].replace(/\r\n?/gu, '\n');
 }
 
 test('the module meta() offers one stylesheet per source block', () => {

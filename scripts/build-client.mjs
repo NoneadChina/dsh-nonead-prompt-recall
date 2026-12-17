@@ -59,7 +59,9 @@ function cssConstant(source, name, file) {
     console.error(`build-client: ${name} not found in ${file}`);
     process.exit(1);
   }
-  return match[1];
+  // Normalize CRLF/CR to LF so the generated bundle is byte-identical on
+  // Windows checkouts (core.autocrlf=true) and POSIX CI.
+  return match[1].replace(/\r\n?/gu, '\n');
 }
 
 const protocol = toFactoryBody(await readFile(join(ROOT, 'src', 'protocol.js'), 'utf8'));

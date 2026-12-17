@@ -7,7 +7,7 @@ when a DSH release renames a slot, drops a facade method or moves a service,
 breaks inside the real host.
 
 `scripts/contract-matrix.mjs` closes that gap. For every DSH version the
-package claims to support (`engines.dsh` = `>=0.2.1-rc.1 <0.3.0-0`), it
+package claims to support (`engines.dsh` = `>=0.2.1-rc.1 <0.4.0-0`), it
 downloads the **publisher's own package** from the registry and asserts that
 each contract this plugin depends on is still there, naming the file and line
 that proves it.
@@ -19,9 +19,9 @@ that proves it.
 ## Running it / 怎么跑
 
 ```bash
-npm run compat            # 16 claimed versions, uses the cache when present
+npm run compat            # 20 claimed versions, uses the cache when present
 npm run compat:offline    # cache only, no network
-node scripts/contract-matrix.mjs --versions 0.2.3-alpha.4 --json
+node scripts/contract-matrix.mjs --versions 0.3.0-rc.3 --json
 ```
 
 The run downloads into `.tmp/compat/<version>/<package>/` and keeps the
@@ -40,13 +40,13 @@ required 时照样失败。
 
 ## Result / 实测结果
 
-Checked 2026-12-07 against all 16 claimed versions (24 contracts × 16 = 384
-cells): **356 present, 0 required failures, 28 non-present cells** — and every
-one of those 28 is one of the two contracts below, which both have a shipped
+Checked 2026-12-17 against all 20 claimed versions (24 contracts × 20 = 480
+cells): **448 present, 0 required failures, 32 non-present cells** — and every
+one of those 32 is one of the two contracts below, which both have a shipped
 fallback.
 
-2026-12-07 对 16 个声称版本全跑（24 条契约 × 16 = 384 格）：**356 格命中、0 条
-required 失败、28 格缺失**；28 格全部是下面两条，且两条都有已实现的回退。
+2026-12-17 对 20 个声称版本全跑（24 条契约 × 20 = 480 格）：**448 格命中、0 条
+required 失败、32 格缺失**；32 格全部是下面两条，且两条都有已实现的回退。
 
 | DSH version | `module.meta.stylesheets` | `session.retain.mainView` | other 22 contracts |
 | --- | --- | --- | --- |
@@ -56,6 +56,7 @@ required 失败、28 格缺失**；28 格全部是下面两条，且两条都有
 | 0.2.3-alpha.1, 0.2.3-alpha.2 | **present** | absent | present |
 | 0.2.3-alpha.3 | **present** | absent | present |
 | 0.2.3-alpha.4 | **present** | absent | present |
+| 0.3.0-alpha.1, 0.3.0-rc.1 … 0.3.0-rc.3 | **present** | absent | present |
 
 ### `module.meta.stylesheets` — added in 0.2.3-alpha.1
 
@@ -73,7 +74,7 @@ they find that node — exactly one copy of every rule on every host.
 
 ### `session.retain.mainView` — a runtime label, never a published contract
 
-None of the 16 versions declares this key: `retainedBy` is typed
+None of the 20 versions declares this key: `retainedBy` is typed
 `Partial<Record<SessionReferenceSource, number>>` and the shipped client
 sources never name `mainView` (the base map only has `controllerOperation` and
 `gateway`; `draft` is merged in by the conversation package). The **running**
@@ -89,7 +90,7 @@ app does write it — `(info?.retainedBy.mainView ?? 0) > 0` appears in the
   so a host that renames the label still gets recall instead of an empty
   candidate list.
 
-16 个版本都没声明这个键，但运行中的应用确实会写它，所以它是"真实信号、但非发布契约"。
+20 个版本都没声明这个键，但运行中的应用确实会写它，所以它是"真实信号、但非发布契约"。
 降级规则：有限且 > 0 视为保留；显式 0/负数尊重宿主判定、排除；键缺失或非数值时退回
 "任一 retainedBy 计数非零"，改名宿主也不会退化成空候选。
 
