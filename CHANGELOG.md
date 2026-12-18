@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 本文件记录所有值得注意的改动，格式参考 Keep a Changelog，版本号遵循语义化版本。
 
+## [0.8.16] - 2026-12-18
+
+### Changed / 变更
+
+- **Support range narrowed to DSH 0.2.2 through 0.3.2, including 0.3.0-rc.4**: `engines.dsh` is now `>=0.2.2-0 <0.3.3-0` (the host checks it with `semver.satisfies(..., { includePrerelease: true })`, so the 0.3.0 pre-releases — `0.3.0-rc.4` included — and any future 0.3.1/0.3.2 release satisfy it, while the 0.2.1 line and 0.3.3 pre-releases do not). The claimed version list dropped `0.2.1-rc.1` … `0.2.1-rc.5` and added `0.3.0-rc.4`; the matrix ran on all 16 published versions in the range: 24 contracts × 16 = 384 cells, **361 present, zero required failures**, 23 non-present cells — all of them the two documented optional contracts (`module.meta.stylesheets` absent on the seven 0.2.2 releases, `session.retain.mainView` absent everywhere). `0.3.0-rc.4` passes 23/24 with only `session.retain.mainView` missing. `0.3.1` and `0.3.2` are not published yet (the registry's latest is `0.3.0-rc.4`), so no matrix column exists for them until they ship. No runtime code changed; `scripts/contract-matrix.mjs`, `test/contract-matrix.test.mjs`, `docs/COMPAT.md`, `docs/RELEASE.md` and both READMEs were updated.
+- **支持范围收窄为 DSH 0.2.2 到 0.3.2，含 0.3.0-rc.4**：`engines.dsh` 改为 `>=0.2.2-0 <0.3.3-0`（宿主以 `semver.satisfies(..., { includePrerelease: true })` 判定，所以 0.3.0 的预发布——含 `0.3.0-rc.4`——以及未来发布的 0.3.1/0.3.2 都满足，而 0.2.1 线与 0.3.3 预发布不满足）。声称版本列表移除 `0.2.1-rc.1` … `0.2.1-rc.5` 并加入 `0.3.0-rc.4`；矩阵对范围内全部 16 个已发布版本实跑：24 条契约 × 16 = 384 格，**361 格命中、0 条 required 失败**，23 格缺失全部是两条已文档化的 optional 契约（7 个 0.2.2 版本缺 `module.meta.stylesheets`，`session.retain.mainView` 全缺）。`0.3.0-rc.4` 23/24 通过，仅缺 `session.retain.mainView`。`0.3.1` 与 `0.3.2` 尚未发布（registry 最新为 `0.3.0-rc.4`），发布后才有对应矩阵列。运行代码未改；`scripts/contract-matrix.mjs`、`test/contract-matrix.test.mjs`、`docs/COMPAT.md`、`docs/RELEASE.md` 与两份 README 同步刷新。
+
 ## [0.8.15] - 2026-12-17
 
 ### Changed / 变更

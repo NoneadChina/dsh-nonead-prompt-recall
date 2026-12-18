@@ -36,13 +36,13 @@ test('the claimed version list is unique, ordered and inside engines.dsh', async
   assert.ok(ALL_VERSIONS.length > 0, 'the matrix must claim at least one version');
   assert.equal(new Set(ALL_VERSIONS).size, ALL_VERSIONS.length, 'ALL_VERSIONS has duplicates');
 
-  // engines.dsh is `>=0.2.1-rc.1 <0.4.0-0`; the matrix has to stay inside the
+  // engines.dsh is `>=0.2.2-0 <0.3.3-0`; the matrix has to stay inside the
   // range it claims, and it must not silently start below the floor.
-  assert.ok(ALL_VERSIONS[0] === '0.2.1-rc.1', `the first claimed version should be the engines floor, got ${ALL_VERSIONS[0]}`);
+  assert.ok(ALL_VERSIONS[0] === '0.2.2-alpha.2', `the first claimed version should be the first published version in the engines range, got ${ALL_VERSIONS[0]}`);
   for (const version of ALL_VERSIONS) {
     assert.match(version, /^0\.\d+\.\d+(?:-[a-z]+\.\d+)?$/u, `version shape: ${version}`);
   }
-  assert.match(pkg.engines.dsh, /^>=0\.2\.1-rc\.1 </u, 'package.json engines.dsh moved; update ALL_VERSIONS with it');
+  assert.match(pkg.engines.dsh, /^>=0\.2\.2-0 </u, 'package.json engines.dsh moved; update ALL_VERSIONS with it');
 });
 
 test('docs/COMPAT.md documents how to run the matrix', async () => {
