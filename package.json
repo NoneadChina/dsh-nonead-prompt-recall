@@ -26,7 +26,8 @@
     "test": "node scripts/build-client.mjs && node --test --test-isolation=none \"test/*.test.mjs\"",
     "check": "node --check lib/index.js && npm test",
     "compat": "node scripts/contract-matrix.mjs --all",
-    "compat:offline": "node scripts/contract-matrix.mjs --all --offline"
+    "compat:offline": "node scripts/contract-matrix.mjs --all --offline",
+    "e2e:ui": "node scripts/e2e-ui.mjs"
   },
   "dsh": {
     "bundle": {

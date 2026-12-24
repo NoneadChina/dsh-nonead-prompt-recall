@@ -1,11 +1,13 @@
-# Manual E2E checklist / 手动端到端验收
+# E2E checklist / 端到端验收
 
 The automated suite covers the plugin boundary (host capture → RPC → client key
-handling → composer facade). The last mile — a real DSH Desktop window — still
-needs a human or desktop-automation pass after the host reloads.
+handling → composer facade). `npm run e2e:ui` then reaches into a real window
+over CDP; the tables further down stay manual because they need real model calls
+or multi-window checks.
 
-自动化测试覆盖插件边界（宿主捕获 → RPC → 客户端按键 → composer facade）；真实
-DSH Desktop 窗口这一公里需要宿主重载后由人工或桌面自动化走一遍。
+自动化测试覆盖插件边界（宿主捕获 → RPC → 客户端按键 → composer facade）；
+`npm run e2e:ui` 再通过 CDP 走进真实窗口验证 composer、↑/↓ 与四角星。后面的
+表格仍需人工，因为它们要真实模型调用或多窗口检查。
 
 ## Preconditions / 前置条件
 
@@ -14,7 +16,41 @@ DSH Desktop 窗口这一公里需要宿主重载后由人工或桌面自动化�
    or from this checkout through the plugin page's local-directory option.
 2. The host was restarted after the last code change, and the page was reloaded (client bundles load at page boot).
 3. `<DSH_HOME>/logs/nonead-dsh-desktop.log` contains:
-   `[dsh-nonead-prompt-recall] host ready v0.8.7`.
+   `[dsh-nonead-prompt-recall] host ready v0.8.11`.
+
+## Automated pass / 自动化一公里
+
+`npm run e2e:ui` attaches to the running window over the Chrome DevTools
+Protocol and checks the three things the unit suite cannot reach: the real
+composer element, the ↑/↓ bridge into the host history, and the sparkle button
+next to the model picker. It never sends a message — it only fills and clears
+the draft.
+
+`npm run e2e:ui` 通过 CDP 连到正在运行的窗口，验证单测够不到的三处：真实
+composer 元素、↑/↓ 是否真的取到宿主历史、模型选择器右侧的四角星是否挂载。
+它不发消息，只填空并清空草稿。
+
+```bash
+# 1) start the desktop with an inspector port (Start-menu shortcut already has it)
+#    "Nonead DSH Desktop (CDP 9222)"
+# 2) run the checks
+npm run e2e:ui                 # default port 9222
+npm run e2e:ui -- --dry        # element probes only, no key presses
+npm run e2e:ui -- --json       # machine-readable report
+npm run e2e:ui -- --port 9333  # another port
+```
+
+- Exit codes: `0` every check passed (skips do not fail), `1` a check failed,
+  `2` no CDP endpoint — start the desktop with
+  `--remote-debugging-port=9222` first.
+- The composer must be empty when the run starts; if it holds a draft the script
+  reports `skip` and leaves it untouched.
+- Expected values come from the newest
+  `<DSH_HOME>/plugin-data/dsh-nonead-prompt-recall/history/*.json`, so the
+  workspace the window currently shows must be the one that owns that file.
+- What it does **not** cover: real model calls (the optimize success path),
+  the settings page, and `/prompt-recall` commands. Keep the tables below for
+  those.
 
 ## Steps / 步骤
 
