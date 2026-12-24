@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.8.17] - 2026-12-24
+
+### Changed / 变更
+
+- **Support range widened to DSH 0.4.0-alpha.1**: `engines.dsh` is now `>=0.2.2-0 <0.5.0-0` (the host checks it with `semver.satisfies(..., { includePrerelease: true })`, so the 0.3.0 and 0.4.0 pre-releases — `0.4.0-alpha.1` included — and any future 0.3.x / 0.4.x release satisfy it, while the 0.2.1 line and 0.5.0 pre-releases do not). The claimed version list added `0.3.0-rc.5` and `0.4.0-alpha.1`; the matrix ran on all 18 published versions in the range: 24 contracts × 18 = 432 cells, **407 present, zero required failures**, 25 non-present cells — all of them the two documented optional contracts (`module.meta.stylesheets` absent on the seven 0.2.2 releases, `session.retain.mainView` absent everywhere). `0.3.0-rc.5` and `0.4.0-alpha.1` each pass 23/24 with only `session.retain.mainView` missing. No runtime code changed; `scripts/contract-matrix.mjs`, `test/contract-matrix.test.mjs`, `docs/COMPAT.md`, `docs/RELEASE.md` and both READMEs were updated.
+- **支持范围扩至 DSH 0.4.0-alpha.1**：`engines.dsh` 改为 `>=0.2.2-0 <0.5.0-0`（宿主以 `semver.satisfies(..., { includePrerelease: true })` 判定，所以 0.3.0 与 0.4.0 的预发布——含 `0.4.0-alpha.1`——以及未来发布的 0.3.x / 0.4.x 都满足，而 0.2.1 线与 0.5.0 预发布不满足）。声称版本列表加入 `0.3.0-rc.5` 与 `0.4.0-alpha.1`；矩阵对范围内全部 18 个已发布版本实跑：24 条契约 × 18 = 432 格，**407 格命中、0 条 required 失败**，25 格缺失全部是两条已文档化的 optional 契约（7 个 0.2.2 版本缺 `module.meta.stylesheets`，`session.retain.mainView` 全缺）。`0.3.0-rc.5` 与 `0.4.0-alpha.1` 各 23/24 通过，仅缺 `session.retain.mainView`。运行代码未改；`scripts/contract-matrix.mjs`、`test/contract-matrix.test.mjs`、`docs/COMPAT.md`、`docs/RELEASE.md` 与两份 README 同步刷新。
+
 本文件记录所有值得注意的改动，格式参考 Keep a Changelog，版本号遵循语义化版本。
 
 ## [0.8.16] - 2026-12-18

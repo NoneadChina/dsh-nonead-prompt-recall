@@ -20,7 +20,7 @@
  * Usage:
  *   node scripts/contract-matrix.mjs                 # representative version per line
  *   node scripts/contract-matrix.mjs --all           # every published version in the claimed range
- *   node scripts/contract-matrix.mjs --versions 0.3.0-rc.4
+ *   node scripts/contract-matrix.mjs --versions 0.4.0-alpha.1
  *   node scripts/contract-matrix.mjs --offline       # cache only, never fetch
  *   node scripts/contract-matrix.mjs --json          # machine-readable output
  *
@@ -39,7 +39,7 @@ const CACHE = join(ROOT, '.tmp', 'compat');
 const TARBALLS = join(CACHE, 'tarballs');
 
 /**
- * Versions the plugin claims in `engines.dsh` (`>=0.2.2-0 <0.3.3-0`).
+ * Versions the plugin claims in `engines.dsh` (`>=0.2.2-0 <0.5.0-0`).
  * `--all` runs this whole list; the default runs the last version of each line
  * plus every pre-release the plugin's own history names (see README).
  */
@@ -60,9 +60,11 @@ const ALL_VERSIONS = [
   '0.3.0-rc.2',
   '0.3.0-rc.3',
   '0.3.0-rc.4',
+  '0.3.0-rc.5',
+  '0.4.0-alpha.1',
 ];
 
-const DEFAULT_VERSIONS = ['0.2.2-alpha.3', '0.2.2-rc.5', '0.2.3-alpha.4', '0.3.0-rc.4'];
+const DEFAULT_VERSIONS = ['0.2.2-alpha.3', '0.2.2-rc.5', '0.2.3-alpha.4', '0.3.0-rc.5', '0.4.0-alpha.1'];
 
 /**
  * Registry packages that carry each contract. Names are the publisher's; when a
